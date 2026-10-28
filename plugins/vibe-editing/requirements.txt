@@ -4,7 +4,7 @@
 # SETUP.md — install them only if you use those paths.
 
 numpy
-opencv-python        # cv2 — face detection / reframe / frame analysis
+opencv-python<5     # cv2 (5.x drops CascadeClassifier used by source-intel) — face detection / reframe / frame analysis
 Pillow               # PIL — title cards, image ops
 scipy                # signal processing (audio analysis, sync)
 librosa              # audio feature extraction / onset detection

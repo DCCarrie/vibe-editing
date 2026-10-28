@@ -23,6 +23,11 @@ IFORM = re.compile(r"^(I|I'm|I'd|I've|I'll|I)$")
 # the locked guest (second-speaker) caption color, RRGGBB. generate_spice writes it as the
 # ASS BGR token \1c&H0000CBFE&. This is the "yellow" that must appear on any 2-speaker clip.
 GUEST_HEX = "FECB00"
+# brand override: follow the spice preset's guest color so a re-branded kit doesn't false-fail
+try:
+    GUEST_HEX = json.loads((Path(__file__).resolve().parent.parent / "presets/spice.json").read_text())["colors"]["guest"].lstrip("#").upper()
+except Exception:
+    pass
 # matches a primary-color override block, e.g. \1c&H0000CBFE&
 _C1 = re.compile(r"\\1c(&H[0-9A-Fa-f]+&)")
 

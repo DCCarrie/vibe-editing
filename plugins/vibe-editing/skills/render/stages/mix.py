@@ -16,7 +16,13 @@ from pathlib import Path
 
 from _util import run as ff, resolve_path
 
-VERSION = "1.1.0"  # 1.1.0: music=null/"" → voice-only (no bed)
+VERSION = "1.2.1"  # 1.2.x: optional "mutes" (clip-time ranges, applied BEFORE loudnorm — its output timestamps break enable=). 1.1.0: music=null/"" → voice-only (no bed)
+
+
+def _mutes(config) -> str:
+    """Optional "mutes": [[start_s, end_s], ...] in CLIP time — silence a breath/noise without re-cutting."""
+    return "".join(f"volume=0:enable='between(t,{float(s):.3f},{float(e):.3f})',"
+                   for s, e in (config.get("mutes") or []))
 
 
 def run(work_dir, config, inputs, inputs_meta, project, manifest, out_path):
@@ -28,7 +34,7 @@ def run(work_dir, config, inputs, inputs_meta, project, manifest, out_path):
         upstream_meta = inputs_meta.get(list(inputs_meta.keys())[-1], {}) if inputs_meta else {}
         ff(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
             "-i", prior,
-            "-af", f"highpass=f=80,loudnorm=I={voice_lufs}:LRA=11:TP=-1.5,"
+            "-af", f"highpass=f=80,{_mutes(config)}loudnorm=I={voice_lufs}:LRA=11:TP=-1.5,"
                    f"alimiter=limit={limiter}:level=disabled",
             "-map", "0:v", "-map", "0:a",
             "-c:v", "h264_videotoolbox", "-b:v", "14M", "-tag:v", "avc1", "-pix_fmt", "yuv420p",
@@ -49,7 +55,7 @@ def run(work_dir, config, inputs, inputs_meta, project, manifest, out_path):
     cum = float(upstream_meta.get("total_duration_s", 0) or 0)
     afade_out_st = max(0.0, round(cum - fade_out, 2))
 
-    fc = (f"[0:a]highpass=f=80,loudnorm=I={voice_lufs}:LRA=11:TP=-7[v];"
+    fc = (f"[0:a]highpass=f=80,{_mutes(config)}loudnorm=I={voice_lufs}:LRA=11:TP=-7[v];"
           f"[1:a]loudnorm=I={music_lufs}:LRA=11:TP=-9,"
           f"afade=t=in:st=0:d={fade_in},afade=t=out:st={afade_out_st}:d={fade_out}[m];"
           f"[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit={limiter}:level=disabled[a]")

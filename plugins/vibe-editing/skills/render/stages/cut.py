@@ -17,7 +17,7 @@ Config (manifest.stages.cut):
 from __future__ import annotations
 
 # ── vibe-editing portable path bootstrap (auto-inserted) ──
-import os as _os, sys as _sys
+import os as _os, sys as _sys, pathlib as _pl
 def _acq_root():
     r = _os.environ.get("VIBE_PIPELINE_ROOT") or _os.environ.get("CLAUDE_PLUGIN_ROOT")
     if r and _os.path.isdir(_os.path.join(r, ".claude-plugin")):
@@ -48,7 +48,7 @@ from pathlib import Path
 
 from _util import run as ff, resolve_path, ffprobe_fps
 
-import os as _os, sys as _sys
+import os as _os, sys as _sys, pathlib as _pl
 try:
     _SHARED = _VIBE_SHARED
     if _SHARED not in _sys.path:
@@ -144,7 +144,7 @@ def run(work_dir, config, inputs, inputs_meta, project, manifest, out_path):
         out = _sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames",
                        "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", str(f)],
                       capture_output=True, text=True, check=True)
-        n = int(out.stdout.strip())
+        n = int(out.stdout.split()[0])  # ffprobe repeats the value when the file carries a program table
         boundaries.append({"in_frame": cum_f, "out_frame": cum_f + n, "duration_s": d})
         cum_f += n
 

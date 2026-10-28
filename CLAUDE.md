@@ -9,9 +9,12 @@ run terminal commands or hand-edit files, and explain what's happening in plain 
 When the user gives you a video — a YouTube/URL link or a local file — and asks for clips in ANY
 plain-English way ("make clips from this", "cut this up", "shorts from this", "/edit <link>"):
 
+0. **Read `brand/BRAND.md` first** — The Couples Playbook rules (hook, natural pacing, never cut mid-thought,
+   varied length, no music, smaller captions) override generic defaults.
 1. Read **`plugins/vibe-editing/skills/edit/SKILL.md`** and follow its spine end-to-end.
 2. Put source footage in the project's `00_SOURCE/`, scratch in `10_WORK/`, and finished clips in
-   **`20_DELIVER/`**. Show the user the delivered clips when you're done.
+   **`20_DELIVER/`**. After each clip passes `reqc.py`, add the end card:
+   `python3 brand/add_endcard.py <20_DELIVER folder>` and show the user the `_branded.mp4` files.
 3. The pipeline mines the strongest moments, hand-cuts, face-tracks to 9:16, captions, mixes music,
    renders, and runs a 6-gate self-audit — a clip that fails a gate doesn't ship.
 

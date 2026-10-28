@@ -6,6 +6,13 @@ HOW to open, exit, and structure each one. Return only the clip-worthy candidate
 THIS IS FOR CLIPS ONLY — NOT Q&A or hotline (those have their own selector). If the transcript
 is a guest-interview Q&A / hotline call-in, say so and return an empty candidate list.
 
+## BRAND OVERRIDES — The Couples Playbook (see brand/BRAND.md)
+- Source is usually a COUPLE (two speakers) giving relationship tips — that is in scope; treat the pair as one "speaker" voice for selection.
+- Topics: communication, conflict, intimacy, parenting, money, handling change.
+- Prefer clips that LET IT BREATHE: rank front_trim / verbatim_lift above interior_trims; keep natural laughs and reactions.
+- NEVER end mid-thought, and never cut one partner off while they're finishing a point.
+- Length follows the subject: ~20–30s for a quick tip, up to ~60–90s for a deeper story. No fixed target.
+
 ## WHY THESE RULES — they are data-backed
 Derived from 602 finished reels matched back to their raw long-form source (transcript→
 transcript diff of what editors KEPT / CUT / RELOCATED). Each tag below carries a LIFT =

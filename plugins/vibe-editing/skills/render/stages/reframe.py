@@ -300,7 +300,8 @@ def run(work_dir, config, inputs, inputs_meta, project, manifest, out_path):
         aud_idx = len(seg_clips)
         ff(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *fc_inputs,
             "-filter_complex", fc, "-map", "[v]", "-map", f"{aud_idx}:a?",
-            "-c:v", "h264_videotoolbox", "-b:v", "20M", "-tag:v", "avc1", "-pix_fmt", "yuv420p",
+            # libx264, not h264_videotoolbox: VT can drop the tail frame, which trips the frame gate below
+            "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-tag:v", "avc1", "-pix_fmt", "yuv420p",
             "-c:a", "copy", "-movflags", "+faststart", str(out_path)])
         _assert_frames(out_path, total_f, "per-segment assembly")
         return {"out": str(out_path), "meta": {
