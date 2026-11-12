@@ -17,9 +17,19 @@ These OVERRIDE the kit's generic defaults wherever they conflict. Read before ev
   claim). Never open on a literal question, a throat-clear, or "so…".
 
 ## Clip END
-- End on a complete thought (the takeaway, punchline, or a warm moment between them) — then the
-  end card: `python3 brand/add_endcard.py <delivered clip or 20_DELIVER folder>` (3s card: logo,
-  couplesplaybook.com, @the.couples.playbook). Ship the `_branded.mp4` files.
+- End on a complete thought (the takeaway, punchline, or a warm moment between them).
+- **Standard branding = logo reveal (set 2026-11-12), NOT the black end card.** Over the last ~3s of
+  the clip, the white logo + couplesplaybook.com (drop shadow) fade/rise on in ~0.5s and hold:
+  `python3 brand/add_logo_reveal.py <clip> <out> --cx <x> --top <y> --width <w> [--shadow 1.8]`
+  - Place it per clip on open background: no faces, no existing on-screen text or captions.
+    Defaults: centred, width 470. Shrink (~300–330) when space is tight.
+  - Always Instagram-safe: clear of the top 220px, the bottom 420px, and the right-hand button column
+    (x>940 below y=1000). The script refuses placements that break this.
+  - Busy backgrounds (bookshelves, foliage): `--shadow 1.8`.
+  - If the speaker is still talking when the footage runs out (or the ending has a CTA to remove),
+    cover the last words with a related b-roll shot (e.g. an anonymous couple) and reveal the logo on it.
+  - Check frames through the reveal: nothing (hands, captions) may cross the logo.
+- `brand/add_endcard.py` (3s black card) is retired — use only if asked.
 
 ## Editing preferences
 - **Natural, let it breathe.** Remove dead air and false starts, but keep natural pauses, laughs, and
