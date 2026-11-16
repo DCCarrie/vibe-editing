@@ -1,0 +1,134 @@
+# The Couples Playbook — Vibe Editing Team Guide
+
+Everything an editor needs to cut vertical clips for **The Couples Playbook** with this kit.
+Where a rule here conflicts with the kit's generic defaults, **this guide (and `brand/BRAND.md`) wins.**
+
+---
+
+## 1. Brand identity
+| | |
+|---|---|
+| Name | **The Couples Playbook** (exact capitalization) |
+| Web / handle | couplesplaybook.com · @the.couples.playbook |
+| Logo | `brand/logos/logo_white.png` (dark footage) · `logo_black.png` (light footage) · source `original.webp` |
+| Accent color | soft gold `#F2C46D` |
+| Caption font | Montserrat Bold / ExtraBold / Black (bundled in `plugins/vibe-editing/skills/caption-clips/fonts/`) |
+| URL font (logo reveal) | Montserrat SemiBold |
+| Serif (matches logo) | EB Garamond, `brand/fonts/` (OFL license included) |
+
+**Content:** relationship tips for couples — communication, conflict, intimacy, parenting, money,
+handling change. Footage is usually the couple (Seth and Tori, 2 speakers) on the podcast set.
+
+---
+
+## 2. Clip rules
+
+### Open
+- Scroll-stopping hook in the first **~1.5s** (cut to the payoff, direct address, or a bold relatable claim).
+- **Never** open on a literal question, a throat-clear, or "so…".
+
+### Pacing — natural, let it breathe
+- Remove dead air and false starts, but **keep** natural pauses, laughs, and reactions between the couple.
+- Do **not** jump-cut every breath. Prefer `front_trim` / `verbatim_lift` over `interior_trims`.
+- **Never cut anyone off mid-thought** — not at the end, and not when switching between the two of them.
+- Treat the couple as one "speaker voice" when selecting moments.
+
+### Length
+- Let the arc decide. Quick tip: **20–30s**. Deeper topic/story: **60–90s**. No fixed target.
+
+### Audio
+- **No music** — voice only. (Overrides the kit's default music mix.)
+
+### End
+- End on a complete thought: the takeaway, the punchline, or a warm moment between them.
+- Then add the **logo reveal** (section 4). The old black end card (`brand/add_endcard.py`) is retired — use only if asked.
+
+---
+
+## 3. Captions
+Config: `plugins/vibe-editing/skills/caption-clips/presets/spice.json` (kit original kept in `spice.original.json`).
+
+| Setting | Value |
+|---|---|
+| Size | **236px at 4K** (≈1.6× kit default — smaller was hard to read) |
+| Line limits | max **2 words / 12 characters** per line (keeps large text inside the frame) |
+| Position | **68% from top** — below the podcast mics |
+| Weights | base Bold → strong/emphasis ExtraBold → payoff Black |
+| Colors | white `#FFFFFF` (speaker) · gold `#F2C46D` (other voice + numbers) |
+| Size bumps | subtle only: 110 / 115 / 120%, single-word captions only |
+| Shadow | two-layer soft "Premiere" drop shadow (built into preset) |
+| Auto-emphasis words | never, always, every, only, love, trust, listen, together, marriage, partner, respect, fight, forgive, sorry, feel, heard, safe, … (full list in preset) |
+
+**Always** set `stages.captions.preset` to `presets/spice.json` — `init_manifest` defaults to an unbranded preset.
+
+---
+
+## 4. Logo reveal (standard clip ending)
+Over the last ~3s, the white logo + couplesplaybook.com (drop shadow) fade/rise on in ~0.75s and hold.
+Run it **after** the clip passes `reqc.py`:
+
+```bash
+python3 brand/add_logo_reveal.py <clip.mp4> <out.mp4> --cx <x> --top <y> --width <w> [--shadow 1.8]
+```
+
+| Flag | Meaning | Default |
+|---|---|---|
+| `--cx` | horizontal centre (px on a 1080-wide frame) | 540 |
+| `--top` | top edge of the logo (px) | 760 |
+| `--width` | logo width (URL scales with it) | 470 (use ~300–330 when tight) |
+| `--lead` | seconds before the end the reveal starts | 3.0 |
+| `--shadow` | shadow strength; **1.8** over busy backgrounds (bookshelves, foliage) | 1.0 |
+| `--grow-to W` / `--grow-at S` | land small, then grow to width W about the same centre, S s before the end | — / 1.4 |
+| `--grow-slow` | with `--grow-to`: grow steadily from landing to the last frame | off |
+
+**Placement rules (per clip):**
+- On open background — no faces, no existing on-screen text or captions.
+- **Instagram-safe** (1080×1920): clear of the top **220px**, the bottom **420px**, and the right-hand
+  button column (**x > 940 below y = 1000**). The script refuses placements that break this.
+- Scrub frames through the reveal: nothing (hands, captions) may cross the logo.
+- If the speaker is still talking when footage runs out (or there's a CTA to remove), cover the last
+  words with a related b-roll shot (e.g. an anonymous couple) and reveal the logo on that.
+
+---
+
+## 5. Framing (podcast set)
+- Wide shot: **Seth left (~18% across), Tori right (~84%)**.
+- The talking-head preset's search area stops at 80%, so set `stages.reframe.roi` to cover the active
+  speaker's side. Tori-led clip: `[0.26, 0.05, 0.98, 0.75]`. Always check frames.
+
+---
+
+## 6. Workflow
+1. Read `brand/BRAND.md`, then follow `plugins/vibe-editing/skills/edit/SKILL.md` end-to-end
+   (or just ask Claude Code: "make clips from <link or file>").
+2. Folders per project: source in `00_SOURCE/`, scratch in `10_WORK/`, finished clips in `20_DELIVER/`
+   (all git-ignored — never commit footage).
+3. The pipeline mines moments, hand-cuts, face-tracks to 9:16, captions, renders, and runs a 6-gate
+   self-audit. A clip that fails a gate doesn't ship.
+4. After `reqc.py` passes → add the logo reveal (section 4) → review.
+5. Never delete source footage. Re-renders overwrite the delivered clip in place.
+
+**Horizontal 16:9 "mid" videos** (subscriber growth): `plugins/vibe-editing/skills/highlight/SKILL.md`.
+Optional CTA outro at `brand/cta/outro.mp4`.
+
+---
+
+## 7. Where each rule lives (change it here)
+| Rule | File |
+|---|---|
+| Brand rules (source of truth) | `brand/BRAND.md` |
+| What makes a clip worth cutting | `plugins/vibe-editing/skills/edit/prompts/clip_select.md` ("BRAND OVERRIDES" section) |
+| Caption look | `plugins/vibe-editing/skills/caption-clips/presets/spice.json` |
+| Logo reveal | `brand/add_logo_reveal.py` |
+| Logos / fonts | `brand/logos/`, `brand/fonts/` |
+| How Claude runs the project | `CLAUDE.md` |
+
+---
+
+## 8. Setup for a new editor
+1. Clone the repo and open the folder in Claude Code.
+2. Ask Claude to "set this up" — it runs `python3 plugins/vibe-editing/doctor.py` and installs what's
+   missing (ffmpeg, yt-dlp, tesseract, rclone, the `.venv`). Details in `ONBOARDING.md`.
+3. Optional: put your **own** free Groq key in `plugins/vibe-editing/config/keys.env` for ~10× faster
+   transcription. **Never commit keys** — after adding one, run
+   `git update-index --skip-worktree plugins/vibe-editing/config/keys.env`.
