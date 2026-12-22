@@ -111,6 +111,24 @@ python3 brand/add_logo_reveal.py <clip.mp4> <out.mp4> --cx <x> --top <y> --width
 **Horizontal 16:9 "mid" videos** (subscriber growth): `plugins/vibe-editing/skills/highlight/SKILL.md`.
 Optional CTA outro at `brand/cta/outro.mp4`.
 
+**Full episodes and Afterparties** (rules for every episode edit):
+- Tighten any silence longer than 2 seconds down to 2 seconds.
+- Flag retakes: if someone says "let me start that again", "let me try that again", "can we try that
+  again" or similar, list the time and the line for review. The first take of the answer is usually cut,
+  but a person decides that, not the pipeline.
+- The share/newsletter call to action stays at the end of the episode.
+- **Welcome and close favor Camera 1.** In the welcome (up to where the discussion starts) and the close (after the
+  Reconnect Round: the couple's challenge, newsletter and sign-off), Seth and Tori are talking to Camera 1, the wide
+  shot facing them. Keep Camera 1 as the main shot there (from the raw Camera 1 footage, frame-matched so the sound
+  stays locked), with occasional short cutaways (about 3 s) to Cameras 2 and 3 to break it up. Use one of those
+  close-ups wherever footage was trimmed, which on one camera would be a jump cut.
+- **Screen cutaways in the close.** The sound carries on underneath both.
+  - Newsletter mention: cut away to signing up at couplesplaybook.com. Ep 01 used the promo's sign-up shot
+    (V2_Couples Playbook Promo, 1:08–1:12, name being typed), then a slow scroll down the sample newsletter at
+    couplesplaybook.com/p/about-the-couples-playbook.
+  - "Post it and tag us" on social: cut away to the Instagram profile header (instagram.com/the.couples.playbook)
+    with the browser URL bar above it. Hide the posts / followers / following counts while they're still low.
+
 ---
 
 ## 7. Where each rule lives (change it here)

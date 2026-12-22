@@ -41,6 +41,19 @@ These OVERRIDE the kit's generic defaults wherever they conflict. Read before ev
 - **Captions LARGE** (236px @4K, ~1.6x kit default; max 2 words / 12 chars per line), placed at 68% height (below the podcast mics), Montserrat Bold/ExtraBold/Black, white + gold.
 - **No music** — voice only.
 
+## Full episodes
+- **Welcome and close favor Camera 1.** In the welcome (up to where the discussion starts) and the close (after the
+  Reconnect Round: the couple's challenge, newsletter and sign-off), Seth and Tori are talking to Camera 1, the wide
+  shot facing them. Keep Camera 1 as the main shot there (from the raw Camera 1 footage, frame-matched so the sound
+  stays locked), with occasional short cutaways (about 3 s) to Cameras 2 and 3 to break it up. Use one of those
+  close-ups wherever footage was trimmed, which on one camera would be a jump cut.
+- **Screen cutaways in the close.** The sound carries on underneath both.
+  - Newsletter mention: cut away to signing up at couplesplaybook.com. Ep 01 used the promo's sign-up shot
+    (V2_Couples Playbook Promo, 1:08–1:12, name being typed), then a slow scroll down the sample newsletter at
+    couplesplaybook.com/p/about-the-couples-playbook.
+  - "Post it and tag us" on social: cut away to the Instagram profile header (instagram.com/the.couples.playbook)
+    with the browser URL bar above it. Hide the posts / followers / following counts while they're still low.
+
 ## Framing (podcast set)
 - Wide shot: Seth left (~18% across), Tori right (~84%). The talking-head preset's search area stops at 80%, so set
   `stages.reframe.roi` to cover the active speaker's side (Tori-led clip: `[0.26,0.05,0.98,0.75]`) and check frames.
