@@ -128,6 +128,33 @@ Optional CTA outro at `brand/cta/outro.mp4`.
     couplesplaybook.com/p/about-the-couples-playbook.
   - "Post it and tag us" on social: cut away to the Instagram profile header (instagram.com/the.couples.playbook)
     with the browser URL bar above it. Hide the posts / followers / following counts while they're still low.
+- **The show-close CTA ("If you can't wait a week…").** Approved model: the generic close built from the Dec 10 2026
+  session 4 take (`10_WORK/show_close/build_close_A.py`, 46 s). Build each new one the same way:
+  - **Start exactly on "If".** Trim any "and" or breath in front of it, and check the first word by transcribing it.
+  - **Cameras:** cut to whoever is speaking. If they read it to their close-ups (Camera 2 = Tori, Camera 3 = Seth), cut
+    between those, with a short Camera 1 wide to cover a jump cut. If they face Camera 1, favor Camera 1 (as in the
+    welcome), with short close-up cutaways.
+  - **Tighten:** cut side remarks (e.g. Seth's "we want to build a big community…") and end on "We'll see you next
+    week." in the speaker's single. Let the last word before a cut ring out (no clipped "s"); fade the sound out
+    over about 60 ms.
+  - **Cover the read with graphics** (sound carries on underneath; about 0.3 s dissolves):
+    - Newsletter / couplesplaybook.com: the newsletter sign-up shot, then the homepage card ("Sign up at
+      couplesplaybook.com").
+    - "Couples Playbook Insiders community": a quick push-in (about 0.5 s, eased) to box 03, "Couples Playbook
+      Insiders · $8/mo · Upgrade now", held until the next graphic.
+    - "The After Party": fade the gold-on-black After Party title card
+      (`brand/episode_cards/afterparty/TCP_AfterParty_Title_Gold_on_Black.png`) in and out on the mention.
+    - "Share it on social / tag us": the Instagram profile header ("Tag @the.couples.playbook"), held a beat, then a
+      0.5 s dissolve to the Facebook page header ("Follow The Couples Playbook on Facebook"). Hide the follower /
+      following counts and any dated line (e.g. "Premieres February 16, 2027").
+    - Into the sign-off: the Facebook header dissolves off over a short held frame of the speaker's single (about
+      0.6 s), so "We'll see you next week" comes in promptly but not abruptly.
+  - **Music:** none under the read. "Together We Rise (Without Lead Vocal)" fades in right after the last line before
+    the sign-off (e.g. "…topics like this") and builds under "We'll see you next week." Just before the final chorus,
+    switch to the regular vocal mix ("Together We Rise"; same arrangement, 47 ms later, and the no-lead file is about
+    4 dB quieter), so "Together we rise" (159.70 s in the song) lands as the Couples Playbook title wipes on. Hold the
+    title through "…with every heart and every soul" (167.5 s), then fade the music and the picture to black. Don't
+    use the Vintage mix here: it's a different arrangement and won't line up with the no-lead version.
 
 ---
 
