@@ -128,6 +128,25 @@ Optional CTA outro at `brand/cta/outro.mp4`.
     couplesplaybook.com/p/about-the-couples-playbook.
   - "Post it and tag us" on social: cut away to the Instagram profile header (instagram.com/the.couples.playbook)
     with the browser URL bar above it. Hide the posts / followers / following counts while they're still low.
+- **Filler words ("um", "uh").** Cut some, not all: only where a cutaway to the listener hides the cut, spaced
+  out (Ep 101: 18 across 90 minutes), so the pacing doesn't get busy. Leave "like" alone unless it's plainly
+  empty. The listener's close-up starts about 1 s before the cut and runs straight on across it (the
+  listener's picture never jumps), then back to the speaker. Re-transcribe each join to check nothing else
+  went (`10_WORK/ourstory/fillers.py`).
+- **When someone is reading (the close), tighten it.** Cut the "um"s and shorten every pause over 0.5 s to
+  about 0.3 s, so it sounds spoken, not read (`10_WORK/ourstory/close_trims.py`). Cover each cut:
+  - same person talking either side → the listener's close-up, running straight across the cut;
+  - change of speaker, or unsure → a close-up up to the cut, then back to the wide (in sync either way);
+  - under a full-screen graphic → nothing needed, the graphic covers it.
+- **Chapter cards come up before a close-up.** Dissolve the first chapter card on over the end of the welcome's
+  wide shot. Don't open the chapter on a single and then bring the card up. Keep the title music under the card
+  short, faded out before the song's piano comes in (song_B9, out by 2.5 s).
+- **Old footage cutaways** (e.g. Tori's 2016 Fox 26 interview with NEEDTOBREATHE): picture only, their
+  conversation carries on underneath, about 0.3 s dissolves. Use the moving clip rather than a still, and
+  give it room: about 4–4.5 s.
+- **Full-episode closes get the show-close graphics too.** On "Couples Playbook Insider community", the
+  homepage with the quick push-in to box 03 (Insiders upgrade); on "the After Party", the gold-on-black After
+  Party title card, held while they talk about it.
 - **The show-close CTA ("If you can't wait a week…").** Approved model: the generic close built from the Dec 10 2026
   session 4 take (`10_WORK/show_close/build_close_A.py`, 46 s). Build each new one the same way:
   - **Start exactly on "If".** Trim any "and" or breath in front of it, and check the first word by transcribing it.
