@@ -128,6 +128,13 @@ Optional CTA outro at `brand/cta/outro.mp4`.
     couplesplaybook.com/p/about-the-couples-playbook.
   - "Post it and tag us" on social: cut away to the Instagram profile header (instagram.com/the.couples.playbook)
     with the browser URL bar above it. Hide the posts / followers / following counts while they're still low.
+- **Listener cutaways: facing the other person, nodding.** Any cutaway to the listener (Tori or Seth) shows
+  them turned toward the one talking, ideally nodding, never glancing off toward the lens, sipping a drink or
+  looking down. If the moment at the cut isn't like that, take a nearby stretch where it is (they mustn't be
+  talking in it). Same for the auto-edit's own listener shots. Exceptions: when they're deliberately speaking
+  to camera (welcome, close), and a real reaction worth keeping, e.g. Tori's "Right." to camera (Ep 101 1:21:49).
+  For big tightening cuts, hold the cutaway long enough that no shot either side is a flash (about 1 s or
+  more); on one camera with no good reaction, a slight push-in on the speaker hides the cut.
 - **Filler words ("um", "uh").** Cut some, not all: only where a cutaway to the listener hides the cut, spaced
   out (Ep 101: 18 across 90 minutes), so the pacing doesn't get busy. Leave "like" alone unless it's plainly
   empty. The listener's close-up starts about 1 s before the cut and runs straight on across it (the
